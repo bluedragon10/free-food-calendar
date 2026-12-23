@@ -53,6 +53,9 @@
         <button class="chip" data-type="free-with-purchase" type="button">
           <span class="legend-dot dot-purchase"></span>Free w/ Purchase
         </button>
+        <button class="chip" data-type="limited-edition" type="button">
+          ✨ Limited Edition
+        </button>
         <button class="chip" data-type="bogo-discount" type="button">
           <span class="legend-dot dot-bogo"></span>BOGO &amp; Drops
         </button>
@@ -205,6 +208,10 @@
           <label for="customDetails">Requirements / How to Claim</label>
           <textarea id="customDetails" rows="2" placeholder="e.g. Claim in app before 10:30 AM at participating metro locations."></textarea>
         </div>
+        <label class="toggle-inline">
+          <input id="customLimited" type="checkbox" />
+          <span>Limited-edition collectible item included with purchase</span>
+        </label>
         <div class="form-actions">
           <button class="btn btn-secondary close-modal" data-close="addDealModal" type="button">Cancel</button>
           <button class="btn btn-primary" type="submit">Add to Calendar</button>

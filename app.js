@@ -132,6 +132,8 @@
   function matchesFilters(deal) {
     if (state.typeFilter === "saved") {
       if (!state.savedIds.has(deal.id)) return false;
+    } else if (state.typeFilter === "limited-edition") {
+      if (!deal.isLimitedEdition) return false;
     } else if (state.typeFilter !== "all" && deal.type !== state.typeFilter) {
       return false;
     }
@@ -349,6 +351,9 @@
       if (claimed) card.classList.add("is-claimed");
 
       const isDated = deal.scheduleType === "exact" || deal.scheduleType === "range";
+      const limitedBadge = deal.isLimitedEdition
+        ? `<span class="meta-pill meta-pill-limited">✨ Limited Edition${deal.type === "free-with-purchase" ? " w/ Purchase" : ""}</span>`
+        : "";
 
       card.innerHTML = `
         <div class="deal-card-top">
@@ -363,6 +368,7 @@
         </div>
         <p class="deal-desc">${escapeHTML(deal.description)}</p>
         <div class="deal-meta">
+          ${limitedBadge}
           <span class="meta-pill ${isDated ? "meta-pill-dated" : ""}">📅 ${escapeHTML(deal.cadenceLabel)}</span>
           <span class="meta-pill">📋 ${escapeHTML(deal.requirement)}</span>
         </div>
@@ -547,16 +553,18 @@
     const date = document.getElementById("customDate").value;
     const code = document.getElementById("customCode").value.trim();
     const details = document.getElementById("customDetails").value.trim();
+    const isLimitedEdition = document.getElementById("customLimited").checked;
 
     if (!brand || !title || !date) return;
 
     const newDeal = {
       id: `custom-${Date.now()}`,
       brand,
-      emoji: "📍",
+      emoji: isLimitedEdition ? "🎁" : "📍",
       title,
       type,
       category,
+      isLimitedEdition,
       scheduleType: "exact",
       dates: [date],
       cadenceLabel: `${date} (Local Custom)`,

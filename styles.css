@@ -682,6 +682,13 @@ html, body {
   color: #5b21b6;
 }
 
+.meta-pill-limited {
+  background: #fdf2f8;
+  border-color: #fbcfe8;
+  color: #9d174d;
+  font-weight: 700;
+}
+
 .deal-actions {
   display: flex;
   align-items: center;
