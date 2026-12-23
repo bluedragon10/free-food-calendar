@@ -5,8 +5,8 @@ An interactive web app showing a monthly calendar and current free food deals, h
 ## Features
 - **Interactive Monthly Calendar:** Browse months with food holidays highlighted (e.g., National Cookie Day, Day of the Dozens, National Cocoa Day, National Ugly Sweater Day) and daily deal badges.
 - **Day Detail Drawer:** Click any date (or use Arrow keys) to inspect all active deals for that day, sorted with no-purchase-needed and dated specials first.
-- **Smart Filters & Search:** Filter by *No Purchase Needed*, *Free w/ Purchase*, *BOGO & Drops*, *Saved*, or food category, and search by chain, item, or promo code (`/` shortcut).
-- **Interactive Tracker:** Copy promo codes (e.g., `OURTREAT`, `12`), bookmark favorites, mark deals as claimed per day, and add your own local/regional deals (persisted in `localStorage`).
+- **Smart Filters & Search:** Filter by *No Purchase Needed*, *Free w/ Purchase*, *Limited Edition*, *BOGO & Drops*, *Saved*, or food category, and search by chain, item, or promo code (`/` shortcut).
+- **Interactive Tracker:** Copy promo codes (e.g., `OURTREAT`, `12`), bookmark favorites, and mark deals as claimed per day (persisted in `localStorage`).
 - **Anytime & Birthday Freebies:** Quick reference modal for sign-up welcome rewards and birthday club deals.
 
 ## Running Locally

@@ -26,9 +26,6 @@
         <button id="welcomeDealsBtn" class="btn btn-secondary" type="button">
           Anytime &amp; Birthday Freebies
         </button>
-        <button id="addDealBtn" class="btn btn-primary" type="button">
-          + Add Local Deal
-        </button>
       </div>
     </header>
 
@@ -150,73 +147,6 @@
         These deals aren't tied to a specific calendar date — claim them when signing up for a brand's rewards app or during your birthday month.
       </p>
       <div id="welcomeDealsContainer" class="welcome-grid"></div>
-    </div>
-  </div>
-
-  <!-- Add Local Deal Modal -->
-  <div id="addDealModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addDealModalTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <div class="detail-eyebrow">Custom Tracker</div>
-          <h2 id="addDealModalTitle">Add a Local or Custom Deal</h2>
-        </div>
-        <button class="icon-btn close-modal" data-close="addDealModal" type="button" aria-label="Close modal">✕</button>
-      </div>
-      <form id="addDealForm" class="deal-form">
-        <div class="form-row">
-          <label for="customBrand">Restaurant / Brand *</label>
-          <input id="customBrand" required type="text" placeholder="e.g. Chick-fil-A (Local Team Win)" />
-        </div>
-        <div class="form-row">
-          <label for="customTitle">Free Food Offer *</label>
-          <input id="customTitle" required type="text" placeholder="e.g. Free Original Chicken Sandwich" />
-        </div>
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label for="customType">Deal Type</label>
-            <select id="customType">
-              <option value="free-no-purchase">No Purchase Needed</option>
-              <option value="free-with-purchase">Free w/ Purchase</option>
-              <option value="bogo-discount">BOGO / Discount</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label for="customCategory">Category</label>
-            <select id="customCategory">
-              <option value="burgers-chicken">Burgers &amp; Chicken</option>
-              <option value="fries-sides">Fries &amp; Sides</option>
-              <option value="donuts-sweets">Donuts &amp; Sweets</option>
-              <option value="coffee-drinks">Coffee &amp; Drinks</option>
-              <option value="tacos-mexican">Tacos &amp; Mexican</option>
-              <option value="breakfast-diner">Breakfast &amp; Diner</option>
-              <option value="convenience-retail">Convenience &amp; Retail</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label for="customDate">Date *</label>
-            <input id="customDate" required type="date" />
-          </div>
-          <div class="form-row">
-            <label for="customCode">Promo Code (optional)</label>
-            <input id="customCode" type="text" placeholder="e.g. FREEBIE" />
-          </div>
-        </div>
-        <div class="form-row">
-          <label for="customDetails">Requirements / How to Claim</label>
-          <textarea id="customDetails" rows="2" placeholder="e.g. Claim in app before 10:30 AM at participating metro locations."></textarea>
-        </div>
-        <label class="toggle-inline">
-          <input id="customLimited" type="checkbox" />
-          <span>Limited-edition collectible item included with purchase</span>
-        </label>
-        <div class="form-actions">
-          <button class="btn btn-secondary close-modal" data-close="addDealModal" type="button">Cancel</button>
-          <button class="btn btn-primary" type="submit">Add to Calendar</button>
-        </div>
-      </form>
     </div>
   </div>
 

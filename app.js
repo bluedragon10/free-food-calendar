@@ -4,8 +4,7 @@
   const DATA = window.FREE_BITES_DATA;
   const STORAGE_KEYS = {
     saved: "freeBites_savedIds_v1",
-    claimed: "freeBites_claimedByDate_v1",
-    custom: "freeBites_customDeals_v1"
+    claimed: "freeBites_claimedByDate_v1"
   };
 
   const TYPE_LABELS = {
@@ -72,8 +71,7 @@
     categoryFilter: "all",
     hideClaimedToday: false,
     savedIds: new Set(loadJSON(STORAGE_KEYS.saved, [])),
-    claimedByDate: loadJSON(STORAGE_KEYS.claimed, {}),
-    customDeals: loadJSON(STORAGE_KEYS.custom, [])
+    claimedByDate: loadJSON(STORAGE_KEYS.claimed, {})
   };
 
   // DOM refs
@@ -95,10 +93,6 @@
     welcomeDealsBtn: document.getElementById("welcomeDealsBtn"),
     welcomeModal: document.getElementById("welcomeModal"),
     welcomeDealsContainer: document.getElementById("welcomeDealsContainer"),
-    addDealBtn: document.getElementById("addDealBtn"),
-    addDealModal: document.getElementById("addDealModal"),
-    addDealForm: document.getElementById("addDealForm"),
-    customDate: document.getElementById("customDate"),
     toast: document.getElementById("toast")
   };
 
@@ -112,49 +106,10 @@
     }, 2200);
   }
 
-  function getAllDeals() {
-    return [...DATA.deals, ...state.customDeals];
-  }
-
-  function isDealActiveOnDate(deal, iso, dayOfWeek) {
-    if (deal.scheduleType === "exact") {
-      return Array.isArray(deal.dates) && deal.dates.includes(iso);
-    }
-    if (deal.scheduleType === "range") {
-      return iso >= deal.startDate && iso <= deal.endDate;
-    }
-    if (deal.scheduleType === "weekly") {
-      return Array.isArray(deal.daysOfWeek) && deal.daysOfWeek.includes(dayOfWeek);
-    }
-    return false;
-  }
-
-  function matchesFilters(deal) {
-    if (state.typeFilter === "saved") {
-      if (!state.savedIds.has(deal.id)) return false;
-    } else if (state.typeFilter === "limited-edition") {
-      if (!deal.isLimitedEdition) return false;
-    } else if (state.typeFilter !== "all" && deal.type !== state.typeFilter) {
-      return false;
-    }
-
-    if (state.categoryFilter !== "all" && deal.category !== state.categoryFilter) {
-      return false;
-    }
-
-    if (state.searchQuery.trim() !== "") {
-      const q = state.searchQuery.trim().toLowerCase();
-      const haystack = `${deal.brand} ${deal.title} ${deal.description} ${deal.requirement} ${deal.code || ""}`.toLowerCase();
-      if (!haystack.includes(q)) return false;
-    }
-
-    return true;
-  }
-
   function getDealsForDate(iso) {
     const d = parseISODate(iso);
     const dow = d.getDay();
-    return getAllDeals()
+    return DATA.deals
       .filter((deal) => isDealActiveOnDate(deal, iso, dow) && matchesFilters(deal))
       .sort((a, b) => (b.priority || 0) - (a.priority || 0));
   }
@@ -190,15 +145,6 @@
       showToast("Saved deal to favorites");
     }
     saveJSON(STORAGE_KEYS.saved, Array.from(state.savedIds));
-    renderAll();
-  }
-
-  function deleteCustomDeal(dealId) {
-    state.customDeals = state.customDeals.filter((d) => d.id !== dealId);
-    saveJSON(STORAGE_KEYS.custom, state.customDeals);
-    state.savedIds.delete(dealId);
-    saveJSON(STORAGE_KEYS.saved, Array.from(state.savedIds));
-    showToast("Custom deal deleted");
     renderAll();
   }
 
@@ -337,7 +283,7 @@
       empty.className = "empty-state";
       empty.innerHTML = totalBeforeClaimFilter > 0
         ? `<p><strong>All ${totalBeforeClaimFilter} deals on this day are marked claimed!</strong></p><p>Uncheck "Hide claimed today" to view them again.</p>`
-        : `<p><strong>No matching deals found for this day.</strong></p><p>Try clearing filters or click <em>+ Add Local Deal</em> to log one.</p>`;
+        : `<p><strong>No matching deals found for this day.</strong></p><p>Try clearing your search or switching filters.</p>`;
       els.dealsList.appendChild(empty);
       return;
     }
@@ -399,15 +345,6 @@
       claimBtn.textContent = claimed ? "✓ Claimed" : "Mark Claimed";
       claimBtn.addEventListener("click", () => toggleClaimed(deal.id, state.selectedISO));
       actions.appendChild(claimBtn);
-
-      if (deal.isCustom) {
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "action-btn";
-        delBtn.textContent = "🗑 Remove";
-        delBtn.addEventListener("click", () => deleteCustomDeal(deal.id));
-        actions.appendChild(delBtn);
-      }
 
       card.appendChild(actions);
       fragment.appendChild(card);
@@ -527,11 +464,6 @@
 
   els.welcomeDealsBtn.addEventListener("click", () => openModal("welcomeModal"));
 
-  els.addDealBtn.addEventListener("click", () => {
-    els.customDate.value = state.selectedISO;
-    openModal("addDealModal");
-  });
-
   document.querySelectorAll("[data-close]").forEach((btn) => {
     btn.addEventListener("click", () => closeModal(btn.dataset.close));
   });
@@ -544,45 +476,6 @@
     });
   });
 
-  els.addDealForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const brand = document.getElementById("customBrand").value.trim();
-    const title = document.getElementById("customTitle").value.trim();
-    const type = document.getElementById("customType").value;
-    const category = document.getElementById("customCategory").value;
-    const date = document.getElementById("customDate").value;
-    const code = document.getElementById("customCode").value.trim();
-    const details = document.getElementById("customDetails").value.trim();
-    const isLimitedEdition = document.getElementById("customLimited").checked;
-
-    if (!brand || !title || !date) return;
-
-    const newDeal = {
-      id: `custom-${Date.now()}`,
-      brand,
-      emoji: isLimitedEdition ? "🎁" : "📍",
-      title,
-      type,
-      category,
-      isLimitedEdition,
-      scheduleType: "exact",
-      dates: [date],
-      cadenceLabel: `${date} (Local Custom)`,
-      requirement: "User-added local deal",
-      description: details || "Custom local food deal added to your personal calendar.",
-      code: code || null,
-      priority: 105,
-      isCustom: true
-    };
-
-    state.customDeals.push(newDeal);
-    saveJSON(STORAGE_KEYS.custom, state.customDeals);
-    els.addDealForm.reset();
-    closeModal("addDealModal");
-    selectDate(date);
-    showToast(`Added "${title}" to ${date}`);
-  });
-
   // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
@@ -590,7 +483,6 @@
 
     if (e.key === "Escape") {
       closeModal("welcomeModal");
-      closeModal("addDealModal");
       return;
     }
 
@@ -602,7 +494,7 @@
 
     if (!isTyping && (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === "ArrowDown")) {
       // Only navigate calendar days when no modal is open
-      if (!els.welcomeModal.classList.contains("hidden") || !els.addDealModal.classList.contains("hidden")) {
+      if (!els.welcomeModal.classList.contains("hidden")) {
         return;
       }
       e.preventDefault();
