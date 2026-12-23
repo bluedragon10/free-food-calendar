@@ -106,6 +106,41 @@
     }, 2200);
   }
 
+  function isDealActiveOnDate(deal, iso, dayOfWeek) {
+    if (deal.scheduleType === "exact") {
+      return Array.isArray(deal.dates) && deal.dates.includes(iso);
+    }
+    if (deal.scheduleType === "range") {
+      return iso >= deal.startDate && iso <= deal.endDate;
+    }
+    if (deal.scheduleType === "weekly") {
+      return Array.isArray(deal.daysOfWeek) && deal.daysOfWeek.includes(dayOfWeek);
+    }
+    return false;
+  }
+
+  function matchesFilters(deal) {
+    if (state.typeFilter === "saved") {
+      if (!state.savedIds.has(deal.id)) return false;
+    } else if (state.typeFilter === "limited-edition") {
+      if (!deal.isLimitedEdition) return false;
+    } else if (state.typeFilter !== "all" && deal.type !== state.typeFilter) {
+      return false;
+    }
+
+    if (state.categoryFilter !== "all" && deal.category !== state.categoryFilter) {
+      return false;
+    }
+
+    if (state.searchQuery.trim() !== "") {
+      const q = state.searchQuery.trim().toLowerCase();
+      const haystack = `${deal.brand} ${deal.title} ${deal.description} ${deal.requirement} ${deal.code || ""}`.toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+
+    return true;
+  }
+
   function getDealsForDate(iso) {
     const d = parseISODate(iso);
     const dow = d.getDay();
