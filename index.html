@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Food Calendar — Daily USA Deals</title>
+  <meta name="description" content="Interactive USA calendar tracking current free food deals, holiday giveaways, app promos, and recurring weekly restaurant offers for every day of the month." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">🍔</div>
+        <div>
+          <div class="brand-eyebrow">USA Restaurant &amp; App Deals</div>
+          <h1 class="brand-title">Free Food Calendar</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="todayBtn" class="btn btn-secondary" type="button" title="Jump to today's date">
+          <span class="dot-live" aria-hidden="true"></span>
+          Jump to Today
+        </button>
+        <button id="welcomeDealsBtn" class="btn btn-secondary" type="button">
+          Anytime &amp; Birthday Freebies
+        </button>
+        <button id="addDealBtn" class="btn btn-primary" type="button">
+          + Add Local Deal
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Filter and search deals">
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only">Search chains, food items, or promo codes</label>
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search chains, food, or codes (e.g. OURTREAT, nuggets)..."
+          autocomplete="off"
+        />
+        <kbd class="kbd-hint" title="Press / to focus search">/</kbd>
+      </div>
+
+      <div class="filter-group" role="group" aria-label="Deal type filters">
+        <button class="chip active" data-type="all" type="button">All Deals</button>
+        <button class="chip" data-type="free-no-purchase" type="button">
+          <span class="legend-dot dot-free"></span>No Purchase Needed
+        </button>
+        <button class="chip" data-type="free-with-purchase" type="button">
+          <span class="legend-dot dot-purchase"></span>Free w/ Purchase
+        </button>
+        <button class="chip" data-type="bogo-discount" type="button">
+          <span class="legend-dot dot-bogo"></span>BOGO &amp; Drops
+        </button>
+        <button class="chip" data-type="saved" type="button">★ Saved</button>
+      </div>
+
+      <div class="select-wrap">
+        <label for="categoryFilter" class="sr-only">Filter by food category</label>
+        <select id="categoryFilter">
+          <option value="all">All Food Categories</option>
+          <option value="burgers-chicken">Burgers &amp; Chicken</option>
+          <option value="fries-sides">Fries &amp; Sides</option>
+          <option value="donuts-sweets">Donuts &amp; Sweets</option>
+          <option value="coffee-drinks">Coffee &amp; Drinks</option>
+          <option value="tacos-mexican">Tacos &amp; Mexican</option>
+          <option value="breakfast-diner">Breakfast &amp; Diner</option>
+          <option value="convenience-retail">Convenience &amp; Retail</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="calendar-panel" aria-label="Monthly deals calendar">
+        <div class="calendar-header">
+          <div class="month-nav">
+            <button id="prevMonthBtn" class="icon-btn" type="button" aria-label="Previous month">◀</button>
+            <h2 id="monthTitle" class="month-title">December 2026</h2>
+            <button id="nextMonthBtn" class="icon-btn" type="button" aria-label="Next month">▶</button>
+          </div>
+          <div class="calendar-legend" aria-label="Deal type legend">
+            <span><i class="legend-dot dot-free"></i>Truly Free</span>
+            <span><i class="legend-dot dot-purchase"></i>Free w/ Purchase</span>
+            <span><i class="legend-dot dot-bogo"></i>BOGO / Drop</span>
+            <span><i class="legend-dot dot-event"></i>Dated Event</span>
+          </div>
+        </div>
+
+        <div class="weekdays-row" aria-hidden="true">
+          <div>Sun</div>
+          <div>Mon</div>
+          <div>Tue</div>
+          <div>Wed</div>
+          <div>Thu</div>
+          <div>Fri</div>
+          <div>Sat</div>
+        </div>
+
+        <div id="calendarGrid" class="calendar-grid" role="grid" aria-labelledby="monthTitle"></div>
+      </section>
+
+      <aside class="detail-panel" aria-label="Deals for selected day">
+        <div class="detail-header">
+          <div>
+            <div id="detailDateBadge" class="detail-eyebrow">Today</div>
+            <h2 id="detailDateTitle" class="detail-title">Wednesday, December 9, 2026</h2>
+          </div>
+          <div id="detailCountPill" class="count-pill">0 deals</div>
+        </div>
+
+        <div id="holidayBanner" class="holiday-banner hidden"></div>
+
+        <div class="detail-subbar">
+          <label class="toggle-inline">
+            <input id="hideClaimedToggle" type="checkbox" />
+            <span>Hide claimed today</span>
+          </label>
+          <span class="tip-inline">Participation varies by US location</span>
+        </div>
+
+        <div id="dealsList" class="deals-list"></div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        <strong>Note:</strong> Most recurring US chain freebies require the restaurant's official mobile app and vary by local franchise participation. Dated holiday promotions shown reflect December 2026 announcements; recurring weekly deals continue across months.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Anytime / Welcome & Birthday Modal -->
+  <div id="welcomeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeModalTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <div class="detail-eyebrow">Always Available in the USA</div>
+          <h2 id="welcomeModalTitle">Sign-Up Welcome &amp; Birthday Freebies</h2>
+        </div>
+        <button class="icon-btn close-modal" data-close="welcomeModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-intro">
+        These deals aren't tied to a specific calendar date — claim them when signing up for a brand's rewards app or during your birthday month.
+      </p>
+      <div id="welcomeDealsContainer" class="welcome-grid"></div>
+    </div>
+  </div>
+
+  <!-- Add Local Deal Modal -->
+  <div id="addDealModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addDealModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="detail-eyebrow">Custom Tracker</div>
+          <h2 id="addDealModalTitle">Add a Local or Custom Deal</h2>
+        </div>
+        <button class="icon-btn close-modal" data-close="addDealModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <form id="addDealForm" class="deal-form">
+        <div class="form-row">
+          <label for="customBrand">Restaurant / Brand *</label>
+          <input id="customBrand" required type="text" placeholder="e.g. Chick-fil-A (Local Team Win)" />
+        </div>
+        <div class="form-row">
+          <label for="customTitle">Free Food Offer *</label>
+          <input id="customTitle" required type="text" placeholder="e.g. Free Original Chicken Sandwich" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="customType">Deal Type</label>
+            <select id="customType">
+              <option value="free-no-purchase">No Purchase Needed</option>
+              <option value="free-with-purchase">Free w/ Purchase</option>
+              <option value="bogo-discount">BOGO / Discount</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="customCategory">Category</label>
+            <select id="customCategory">
+              <option value="burgers-chicken">Burgers &amp; Chicken</option>
+              <option value="fries-sides">Fries &amp; Sides</option>
+              <option value="donuts-sweets">Donuts &amp; Sweets</option>
+              <option value="coffee-drinks">Coffee &amp; Drinks</option>
+              <option value="tacos-mexican">Tacos &amp; Mexican</option>
+              <option value="breakfast-diner">Breakfast &amp; Diner</option>
+              <option value="convenience-retail">Convenience &amp; Retail</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="customDate">Date *</label>
+            <input id="customDate" required type="date" />
+          </div>
+          <div class="form-row">
+            <label for="customCode">Promo Code (optional)</label>
+            <input id="customCode" type="text" placeholder="e.g. FREEBIE" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="customDetails">Requirements / How to Claim</label>
+          <textarea id="customDetails" rows="2" placeholder="e.g. Claim in app before 10:30 AM at participating metro locations."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-secondary close-modal" data-close="addDealModal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Add to Calendar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script defer src="deals-data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
