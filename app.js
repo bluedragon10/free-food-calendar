@@ -333,7 +333,7 @@
 
       const isDated = deal.scheduleType === "exact" || deal.scheduleType === "range";
       const limitedBadge = deal.isLimitedEdition
-        ? `<span class="meta-pill meta-pill-limited">✨ Limited Edition${deal.type === "free-with-purchase" ? " w/ Purchase" : ""}</span>`
+        ? `<span class="meta-pill meta-pill-limited"><span class="meta-pill-limited-text">✨ Limited Edition${deal.type === "free-with-purchase" ? " w/ Purchase" : ""}</span></span>`
         : "";
 
       card.innerHTML = `
