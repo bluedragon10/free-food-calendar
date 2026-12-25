@@ -350,124 +350,6 @@ html, body {
   color: #fff;
 }
 
-.chip[data-type="limited-edition"] {
-  position: relative;
-  isolation: isolate;
-  border-color: rgba(255, 255, 255, 0.85);
-  background: linear-gradient(135deg, #ff86c8, #ffd166, #7cf5b6, #5de2ff, #a88bff);
-  color: var(--text);
-  font-weight: 700;
-  box-shadow:
-    0 2px 8px rgba(124, 58, 237, 0.22),
-    0 1px 2px rgba(28, 25, 23, 0.1),
-    inset 0 1px 1px rgba(255, 255, 255, 0.88),
-    inset 0 -1px 4px rgba(124, 58, 237, 0.18);
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.15s ease;
-}
-
-.chip[data-type="limited-edition"] .chip-holo-bg {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  overflow: hidden;
-  -webkit-clip-path: inset(0 round 999px);
-  clip-path: inset(0 round 999px);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.chip[data-type="limited-edition"] .chip-holo-bg::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 22em;
-  height: 22em;
-  margin: -11em 0 0 -11em;
-  z-index: 0;
-  background:
-    repeating-linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0.22) 0px,
-      rgba(255, 255, 255, 0.22) 2px,
-      transparent 2px,
-      transparent 6px
-    ),
-    conic-gradient(
-      from 0deg at 50% 50%,
-      #ff7ad9 0deg,
-      #ffd166 65deg,
-      #7cf5b6 130deg,
-      #5de2ff 195deg,
-      #a88bff 265deg,
-      #ff86c8 320deg,
-      #ff7ad9 360deg
-    );
-  will-change: transform;
-  -webkit-animation: holoFoilSpin 6s linear infinite;
-  animation: holoFoilSpin 6s linear infinite;
-  pointer-events: none;
-}
-
-.chip[data-type="limited-edition"] .chip-holo-bg::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  z-index: 1;
-  background: linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(255, 255, 255, 0.72) 48%,
-    rgba(255, 255, 255, 0.2) 54%,
-    transparent 64%
-  );
-  will-change: transform;
-  -webkit-animation: holoSpecSweep 3.8s ease-in-out infinite;
-  animation: holoSpecSweep 3.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.chip[data-type="limited-edition"] .chip-label {
-  position: relative;
-  z-index: 2;
-  color: var(--text);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
-  pointer-events: none;
-}
-
-.chip[data-type="limited-edition"]:hover {
-  border-color: #fff;
-  color: var(--text);
-  transform: scale(1.03);
-  box-shadow:
-    0 4px 14px rgba(124, 58, 237, 0.34),
-    0 0 0 2px rgba(255, 255, 255, 0.8),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
-}
-
-.chip[data-type="limited-edition"]:active {
-  transform: scale(0.98);
-}
-
-.chip[data-type="limited-edition"].active {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 0 0 2px var(--text),
-    0 5px 16px rgba(124, 58, 237, 0.38),
-    inset 0 1px 2px rgba(255, 255, 255, 0.95);
-}
-
-.chip[data-type="limited-edition"]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
 .select-wrap select {
   padding: 8px 12px;
   border-radius: var(--radius-sm);
@@ -494,7 +376,7 @@ html, body {
 /* Main Workspace */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  grid-template-columns: 1fr;
   gap: 18px;
   align-items: start;
 }
@@ -719,9 +601,6 @@ html, body {
   border-radius: var(--radius);
   padding: 18px;
   box-shadow: var(--shadow-sm);
-  position: sticky;
-  top: 16px;
-  max-height: calc(100vh - 32px);
   display: flex;
   flex-direction: column;
 }
@@ -790,11 +669,9 @@ html, body {
 }
 
 .deals-list {
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 12px;
-  padding-right: 4px;
 }
 
 .deal-card {
@@ -953,6 +830,7 @@ html, body {
 }
 
 .empty-state {
+  grid-column: 1 / -1;
   text-align: center;
   padding: 36px 16px;
   color: var(--text-muted);
@@ -1034,17 +912,10 @@ html, body {
   text-align: center;
 }
 
-@media (max-width: 1080px) {
-  .workspace {
+@media (max-width: 720px) {
+  .deals-list {
     grid-template-columns: 1fr;
   }
-  .detail-panel {
-    position: static;
-    max-height: none;
-  }
-}
-
-@media (max-width: 720px) {
   .day-cell {
     min-height: 78px;
     padding: 5px;
