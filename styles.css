@@ -368,10 +368,10 @@ html, body {
 .chip-holo::before {
   content: "";
   position: absolute;
-  top: -150%;
-  left: -25%;
-  width: 150%;
-  height: 400%;
+  top: -300%;
+  left: -100%;
+  width: 300%;
+  height: 700%;
   z-index: 0;
   background:
     repeating-linear-gradient(
@@ -427,6 +427,7 @@ html, body {
 
 .chip-holo.active {
   color: #1c1917;
+  background: linear-gradient(135deg, #ffa6e6, #ffe399, #9ef7ca, #87ebff, #c5b0ff);
   border-color: var(--text);
   box-shadow:
     0 0 0 2px var(--text),
@@ -892,10 +893,10 @@ html, body {
 .meta-pill-limited::before {
   content: "";
   position: absolute;
-  top: -150%;
-  left: -25%;
-  width: 150%;
-  height: 400%;
+  top: -300%;
+  left: -100%;
+  width: 300%;
+  height: 700%;
   z-index: 0;
   background:
     repeating-linear-gradient(
