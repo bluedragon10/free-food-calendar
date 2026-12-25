@@ -350,6 +350,95 @@ html, body {
   color: #fff;
 }
 
+.chip-holo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-clip-path: inset(0 round 999px);
+  clip-path: inset(0 round 999px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #1c1917;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffa6e6, #ffe399, #9ef7ca, #87ebff, #c5b0ff);
+  box-shadow:
+    0 1px 4px rgba(124, 58, 237, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92);
+}
+
+.chip-holo::before {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -25%;
+  width: 150%;
+  height: 400%;
+  z-index: 0;
+  background:
+    repeating-linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.26) 0px,
+      rgba(255, 255, 255, 0.26) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      #ffa6e6 0deg,
+      #ffe399 65deg,
+      #9ef7ca 130deg,
+      #87ebff 195deg,
+      #c5b0ff 265deg,
+      #ffade1 320deg,
+      #ffa6e6 360deg
+    );
+  will-change: transform;
+  -webkit-animation: holoFoilSpin 7s linear infinite;
+  animation: holoFoilSpin 7s linear infinite;
+  pointer-events: none;
+}
+
+.chip-holo::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 1;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(255, 255, 255, 0.2) 54%,
+    transparent 63%
+  );
+  will-change: transform;
+  -webkit-animation: holoSpecSweep 4.2s ease-in-out infinite;
+  animation: holoSpecSweep 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.chip-holo:hover {
+  color: #1c1917;
+  box-shadow:
+    0 2px 8px rgba(124, 58, 237, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.chip-holo.active {
+  color: #1c1917;
+  border-color: var(--text);
+  box-shadow:
+    0 0 0 2px var(--text),
+    0 3px 10px rgba(124, 58, 237, 0.3);
+}
+
+.chip-holo-text {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
 .select-wrap select {
   padding: 8px 12px;
   border-radius: var(--radius-sm);
