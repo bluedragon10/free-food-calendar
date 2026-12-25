@@ -202,6 +202,7 @@
       const isSelected = iso === state.selectedISO;
       const holiday = DATA.foodHolidays[toMonthDay(cellDate)];
       const deals = getDealsForDate(iso);
+      const hasLimitedEdition = deals.some((deal) => deal.isLimitedEdition);
 
       const cell = document.createElement("button");
       cell.type = "button";
@@ -209,6 +210,7 @@
       if (isOutside) cell.classList.add("is-outside");
       if (isToday) cell.classList.add("is-today");
       if (isSelected) cell.classList.add("is-selected");
+      if (hasLimitedEdition) cell.classList.add("has-limited-edition");
       cell.dataset.iso = iso;
       cell.setAttribute("role", "gridcell");
       cell.setAttribute(

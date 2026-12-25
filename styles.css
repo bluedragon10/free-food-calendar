@@ -556,11 +556,12 @@ html, body {
 }
 
 .day-cell {
+  --cell-bg: var(--surface);
   min-height: 112px;
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--cell-bg);
   padding: 7px 8px;
   display: flex;
   flex-direction: column;
@@ -573,24 +574,82 @@ html, body {
 }
 
 .day-cell:hover {
+  --cell-bg: #fffdfb;
   border-color: var(--border-strong);
-  background: #fffdfb;
+  background: var(--cell-bg);
 }
 
 .day-cell.is-outside {
-  background: #f5f2ec;
+  --cell-bg: #f5f2ec;
+  background: var(--cell-bg);
   opacity: 0.55;
 }
 
 .day-cell.is-today {
+  --cell-bg: #f6fef9;
   border-color: #16a34a;
-  background: #f6fef9;
+  background: var(--cell-bg);
 }
 
 .day-cell.is-selected {
+  --cell-bg: #fff9f7;
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(217, 72, 43, 0.22);
-  background: #fff9f7;
+  background: var(--cell-bg);
+}
+
+.day-cell.has-limited-edition {
+  border: 0;
+  padding: 8px 9px;
+  isolation: isolate;
+  -webkit-clip-path: inset(0 round 10px);
+  clip-path: inset(0 round 10px);
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.14);
+}
+
+.day-cell.has-limited-edition::before {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 400%;
+  height: 400%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    #ff7ad9 0deg,
+    #ffd166 65deg,
+    #7cf5b6 130deg,
+    #5de2ff 195deg,
+    #a88bff 265deg,
+    #ff86c8 320deg,
+    #ff7ad9 360deg
+  );
+  will-change: transform;
+  -webkit-animation: holoFoilSpin 7s linear infinite;
+  animation: holoFoilSpin 7s linear infinite;
+  pointer-events: none;
+}
+
+.day-cell.has-limited-edition::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 8px;
+  background: var(--cell-bg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.day-cell.has-limited-edition > * {
+  position: relative;
+  z-index: 2;
+}
+
+.day-cell.has-limited-edition.is-selected {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 4px 12px rgba(124, 58, 237, 0.22);
 }
 
 .day-top {
